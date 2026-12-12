@@ -26,48 +26,51 @@ export default function Header() {
           </div>
         </NavLink>
 
-        {isLogin && (
-          <nav className={styles.navBar}>
-            <ul className={styles.linkGroup}>
-              <>
-                <li className={styles.search}>
-                  <SearchForm />
-                </li>
-                <li>
-                  {" "}
-                  <NavLink to="/" className={styles.link}>
-                    Home
-                  </NavLink>
-                </li>
-                <li>
-                  {" "}
-                  <NavLink to="/mine" className={styles.link}>
-                    Your Listings
-                  </NavLink>
-                </li>
-                <li>
-                  {" "}
-                  <NavLink to="/offer" className={styles.link}>
-                    Create Listing
-                  </NavLink>
-                </li>
+        <nav className={styles.navBar}>
+          <ul className={styles.linkGroup}>
+            <>
+              <li className={styles.search}>
+                <SearchForm />
+              </li>
+              <li>
+                {" "}
+                <NavLink to="/" className={styles.link}>
+                  Home
+                </NavLink>
+              </li>
+              {/* only shown after login */}
+              {isLogin && (
+                <>
+                  <li>
+                    {" "}
+                    <NavLink to="/mine" className={styles.link}>
+                      Your Listings
+                    </NavLink>
+                  </li>
+                  <li>
+                    {" "}
+                    <NavLink to="/offer" className={styles.link}>
+                      Create Listing
+                    </NavLink>
+                  </li>
+                </>
+              )}
 
-                <li>
-                  <div className={`${styles.liGroup} ${styles.link}`}>
-                    {user?.avatar && (
-                      <img
-                        src={user.avatar}
-                        className={styles.img}
-                        referrerPolicy="no-referrer"
-                      />
-                    )}
-                    <LoginBtn />
-                  </div>
-                </li>
-              </>
-            </ul>
-          </nav>
-        )}
+              <li>
+                <div className={`${styles.liGroup} ${styles.link}`}>
+                  {isLogin && user?.avatar && (
+                    <img
+                      src={user.avatar}
+                      className={styles.img}
+                      referrerPolicy="no-referrer"
+                    />
+                  )}
+                  <LoginBtn />
+                </div>
+              </li>
+            </>
+          </ul>
+        </nav>
       </div>
     </header>
   );

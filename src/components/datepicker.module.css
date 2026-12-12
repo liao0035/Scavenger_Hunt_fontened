@@ -1,0 +1,43 @@
+/* Date field styled to match the other inputs in suggest form (.input).
+   MUI class names are wrapped in :global() so CSS Modules doesn't rename them.
+   `.field.field` doubles the specificity so it wins over MUI's runtime (Emotion) styles.
+   NOTE: DatePicker renders a regular MUI TextField here (MuiOutlinedInput-*), not MuiPickers*. */
+
+.field.field {
+
+  /* the input box itself */
+  :global(.MuiOutlinedInput-root) {
+    background-color: var(--color-text--white);
+    color: var(--color-primary--dark);
+    border-radius: 0.25rem;
+  }
+
+  /* typed date text */
+  :global(.MuiOutlinedInput-input) {
+    color: var(--color-primary--dark);
+  }
+
+  /* outline (border) */
+  :global(.MuiOutlinedInput-notchedOutline) {
+    border: 0.1rem solid var(--color-grey);
+  }
+
+  /* outline on hover and focus */
+  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline),
+  :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+    border-color: var(--color-accent);
+  }
+
+  /* "Select date" label and calendar icon */
+  :global(.MuiInputLabel-root) {
+    color: var(--color-primary--light);
+  }
+
+  :global(.MuiInputLabel-root.Mui-focused) {
+    color: var(--color-accent);
+  }
+
+  :global(.MuiSvgIcon-root) {
+    color: var(--color-primary--dark);
+  }
+}

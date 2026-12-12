@@ -19,8 +19,8 @@ function ListingProvider({ children }) {
     : "https://scavenger-hunt-backend-r6iw.onrender.com";
 
   // Search Listing (all, or by query)
+  // Public: works for guests too (token is optional)
   function fetchAllListing() {
-    if (!token) return;
     setLoading(true);
     fetch(
       query ? `${BASE_URL}/api/listing/?q=${query}` : `${BASE_URL}/api/listing`,
@@ -28,7 +28,7 @@ function ListingProvider({ children }) {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          ...(token && { Authorization: `Bearer ${token}` }),
         },
       },
     )

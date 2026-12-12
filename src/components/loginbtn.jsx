@@ -17,7 +17,9 @@ export default function LoginBtn({ className }) {
 
   console.log("BASE_URL", BASE_URL);
 
-  const redirectUrl = encodeURIComponent(window.location.href); // encodes current page URL so that it can be safely passed as a query param
+  // Always return to /login after Google auth: that page reads ?token=, stores it, then goes home.
+  // (Using the current page URL broke login now that the Login button also lives in the header.)
+  const redirectUrl = encodeURIComponent(`${window.location.origin}/login`);
   const backendLoginUrl = `${BASE_URL}/auth/google?redirect_url=${redirectUrl}`;
 
   const handleLogout = () => {

@@ -11,10 +11,9 @@ export default function SearchForm() {
   const { fetchAllListing, updateQuery } = useListing();
   const { user } = useAuth();
 
+  // load listings for everyone (guests included); refetch when login state changes
   useEffect(() => {
-    if (user) {
-      fetchAllListing();
-    }
+    fetchAllListing();
   }, [user]);
 
   function handleChange(ev) {

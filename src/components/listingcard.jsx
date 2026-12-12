@@ -14,7 +14,7 @@ export default function ListingCard({ listing }) {
   const { user } = useAuth();
   const { deleteListing } = useListing();
   const { id } = useParams();
-  const isOwner = Boolean(listing.owner?._id === user.id);
+  const isOwner = Boolean(user && listing.owner?._id === user.id);
   const ownerName = listing.owner?.name || "the seller";
 
   let msg;

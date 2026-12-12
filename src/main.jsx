@@ -25,23 +25,11 @@ createRoot(document.getElementById("root")).render(
             {/* path="/" this is the frame for entire project; like nav + footer */}
             <Route path="/" element={<App />}>
               {/* / => shows <App> + <Home /> "bc of index" */}
-              <Route
-                index
-                element={
-                  <ProtectedRoute>
-                    <Home />
-                  </ProtectedRoute>
-                }
-              />
+              {/* public: guests can browse the list */}
+              <Route index element={<Home />} />
               {/* /login =>  <App> + <Login /> */}
-              <Route
-                path="listing/:id"
-                element={
-                  <ProtectedRoute>
-                    <ListingId />
-                  </ProtectedRoute>
-                }
-              />
+              {/* public route, but ListingId shows a login modal for guests */}
+              <Route path="listing/:id" element={<ListingId />} />
               <Route
                 path="mine"
                 element={
