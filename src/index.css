@@ -18,6 +18,7 @@
   --color-form-bg: light-dark(#fff, #2e3745);
 
   --color-card-bg: light-dark(#0f1d35, #2e3745);
+  --color-card-image-bg: light-dark(#ffff, #696969);
   --color-card-text: light-dark(#f1e8da, #f1e8da);
 
 
@@ -31,7 +32,6 @@
   --color-secondary-logo-hover: light-dark(#f1e8da, #f1e8da);
   /* form-bg, h2 */
   --color-secondary--light: light-dark(#f1e8da, #62543e);
-
 
   --color-secondary--dark: light-dark(#8C6A3B, #dcc5a0);
   --color-accent: light-dark(#6fa35b, #8cb37d);
